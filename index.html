@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Детки и предки — Большая перемена</title>
+<style>
+  :root{
+    --navy-dark: #1c1c3a;
+    --navy: #272a52;
+    --navy-light: #2f3360;
+    --coral: #f15a59;
+    --coral-light: #ff7b73;
+    --white: #ffffff;
+    --gray-text: #9a9cc0;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:#13142b;
+    color:var(--white);
+    min-height:100vh;
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:var(--navy-dark);
+    padding:70px 20px 90px;
+    text-align:center;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:0; right:-10%;
+    width:60%; height:140%;
+    background:var(--navy);
+    transform:rotate(-18deg);
+    z-index:0;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-20%; right:-5%;
+    width:0; height:0;
+    border-left:160px solid transparent;
+    border-bottom:220px solid var(--coral);
+    z-index:1;
+  }
+  .hero-content{position:relative; z-index:2;}
+  .hero h1{
+    font-size:54px;
+    letter-spacing:10px;
+    margin:0 0 6px;
+    text-transform:uppercase;
+    -webkit-text-stroke: 1px var(--white);
+    color:transparent;
+    font-weight:800;
+  }
+  .hero h1 span{display:block;}
+  .hero .tagline{
+    display:inline-block;
+    margin-top:30px;
+    background:var(--white);
+    color:var(--navy-dark);
+    padding:16px 40px;
+    border-radius:8px;
+    font-size:17px;
+    font-weight:600;
+  }
+
+  /* NAV BAR (top, since sidebar removed) */
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+    background:var(--navy-dark);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .topbar .logo{font-weight:700; letter-spacing:2px; font-size:14px; color:var(--gray-text);}
+  .topbar .id{font-size:14px; color:var(--gray-text);}
+
+  /* MAIN CONTAINER */
+  .container{
+    max-width:1100px;
+    margin:0 auto;
+    padding:40px 20px 100px;
+  }
+
+  .stage-header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:10px;
+    flex-wrap:wrap;
+  }
+  .stage-header h2{
+    font-size:32px;
+    margin:0;
+  }
+  .points-total{
+    background:var(--coral);
+    color:white;
+    font-weight:700;
+    padding:8px 20px;
+    border-radius:999px;
+    font-size:16px;
+  }
+  .dates{
+    color:var(--gray-text);
+    margin-bottom:40px;
+    font-size:15px;
+  }
+
+  .section-title{
+    font-size:22px;
+    margin:50px 0 20px;
+    border-left:5px solid var(--coral);
+    padding-left:14px;
+  }
+
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+    gap:24px;
+  }
+
+  .card{
+    background:var(--navy);
+    border:1px solid var(--navy-light);
+    border-radius:14px;
+    padding:26px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  }
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+  }
+
+  .card h3{
+    margin:0;
+    font-size:19px;
+  }
+
+  .badge{
+    flex-shrink:0;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:var(--coral);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:14px;
+  }
+
+  .card p.desc{
+    margin:0;
+    color:var(--gray-text);
+    font-size:14px;
+    line-height:1.5;
+    flex-grow:1;
+  }
+
+  .card .meta{
+    font-size:13px;
+    color:var(--gray-text);
+  }
+
+  .btn{
+    display:inline-block;
+    text-align:center;
+    background:var(--coral);
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:16px 22px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s ease, transform .1s ease;
+    text-decoration:none;
+  }
+  .btn:hover{background:var(--coral-light);}
+  .btn:active{transform:scale(0.97);}
+
+  .btn.outline{
+    background:transparent;
+    border:2px solid var(--coral);
+    color:var(--coral);
+    padding:14px 22px;
+  }
+  .btn.outline:hover{background:rgba(241,90,89,0.12);}
+
+  .status{
+    font-size:13px;
+    font-weight:600;
+    padding:5px 12px;
+    border-radius:999px;
+    display:inline-block;
+    width:fit-content;
+  }
+  .status.todo{background:rgba(241,90,89,0.18); color:var(--coral-light);}
+  .status.done{background:rgba(80,200,140,0.18); color:#6fdc9d;}
+
+  /* MODAL */
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(10,10,25,0.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:20px;
+  }
+  .overlay.active{display:flex;}
+  .modal{
+    background:var(--navy);
+    border-radius:16px;
+    max-width:620px;
+    width:100%;
+    max-height:85vh;
+    overflow-y:auto;
+    padding:34px;
+    position:relative;
+    border:1px solid var(--navy-light);
+  }
+  .modal h3{margin-top:0; font-size:24px;}
+  .modal .modal-close{
+    position:absolute;
+    top:18px; right:20px;
+    background:none;
+    border:none;
+    color:var(--gray-text);
+    font-size:26px;
+    cursor:pointer;
+    line-height:1;
+  }
+  .modal .modal-close:hover{color:white;}
+  .modal p{color:#cfd1ec; line-height:1.6; font-size:15px;}
+  .modal ul{color:#cfd1ec; line-height:1.6; font-size:15px;}
+  .modal .modal-points{
+    display:inline-block;
+    background:var(--coral);
+    padding:6px 16px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14px;
+    margin-bottom:16px;
+  }
+  .modal textarea, .modal input[type=text], .modal input[type=file]{
+    width:100%;
+    background:var(--navy-dark);
+    border:1px solid var(--navy-light);
+    border-radius:8px;
+    color:white;
+    padding:12px;
+    font-size:14px;
+    margin-bottom:14px;
+    font-family:inherit;
+  }
+  .modal textarea{resize:vertical; min-height:90px;}
+  .modal-actions{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;}
+
+  footer{
+    text-align:center;
+    padding:30px;
+    color:var(--gray-text);
+    font-size:13px;
+  }
+
+  @media(max-width:600px){
+    .hero h1{font-size:34px; letter-spacing:5px;}
+    .hero .tagline{padding:14px 24px; font-size:15px;}
+    .stage-header h2{font-size:24px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">ПЕРВЫЕ · БОЛЬШАЯ ПЕРЕМЕНА</div>
+</div>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1><span>ДЕТКИ</span><span>И</span><span>ПРЕДКИ</span></h1>
+    <div class="tagline">Хочу тебя понять!</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="stage-header">
+    <h2>1 этап</h2>
+    <div class="points-total" id="totalPoints">0 баллов</div>
+  </div>
+  <div class="dates">Этап проводится с 1 июля по 23 августа — в параллель с заявочным этапом основного конкурса.</div>
+
+  <button class="btn outline" data-modal="register">Регистрация на трек →</button>
+
+  <div class="section-title">Основные задания</div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-top">
+        <h3>Видеовизитка</h3>
+        <div class="badge">★</div>
+      </div>
+      <p class="desc">Расскажите о своей семье самое интересное. Не забудьте о ваших главных ценностях.</p>
+      <div class="meta">Видео от 1 до 2 минут, до 25 Мб, формат mp4</div>
+      <span class="status todo">Не выполнено</span>
+      <button class="btn" data-modal="task1">Посмотреть задание</button>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>Тест «Мы семья»</h3>
+        <div class="badge">★</div>
+      </div>
+      <p class="desc">Совместный тест для всей семьи после просмотра видео от партнёров. Обсуждайте и вспоминайте вместе.</p>
+      <div class="meta">10 вопросов на каждом устройстве · ~15 минут</div>
+      <span class="status todo">Не выполнено</span>
+      <button class="btn" data-modal="task2">Пройти тест</button>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>Решение семейной проблемы</h3>
+        <div class="badge">★</div>
+      </div>
+      <p class="desc">Вашей команде будет предложена одна из трёх жизненных ситуаций — попробуйте найти решение всей семьёй.</p>
+      <div class="meta">Случайным образом выдаётся 1 из 3 ситуаций</div>
+      <span class="status todo">Не выполнено</span>
+      <button class="btn" data-modal="task3">Посмотреть задание</button>
+    </div>
+
+  </div>
+
+  <div class="section-title">Дополнительные задания</div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-top">
+        <h3>Главное блюдо династии</h3>
+        <div class="badge">+</div>
+      </div>
+      <p class="desc">Расскажите о семейном блюде, без которого не обходится ни одно застолье, и о его истории.</p>
+      <div class="meta">Пост в ВК с фото или видео</div>
+      <span class="status todo">Не выполнено</span>
+      <button class="btn" data-modal="task4">Посмотреть задание</button>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>Распределение бюджета</h3>
+        <div class="badge">+</div>
+      </div>
+      <p class="desc">Спланируйте поездку семьи Коноваловых из Москвы в Санкт-Петербург с бюджетом 15 000 рублей.</p>
+      <div class="meta">Письменное решение ситуации</div>
+      <span class="status todo">Не выполнено</span>
+      <button class="btn" data-modal="task5">Посмотреть задание</button>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>Куда нам поехать?</h3>
+        <div class="badge">+</div>
+      </div>
+      <p class="desc">У вашей семьи 4 свободных дня и разные желания у всех. Найдите место, которое подойдёт каждому.</p>
+      <div class="meta">Письменное решение ситуации</div>
+      <span class="status todo">Не выполнено</span>
+      <button class="btn" data-modal="task6">Посмотреть задание</button>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>Что взять в дорогу?</h3>
+        <div class="badge">+</div>
+      </div>
+      <p class="desc">Соберите вещи в трёхдневную поездку на поезде так, чтобы было комфортно и не тащить лишнего.</p>
+      <div class="meta">Письменное решение ситуации</div>
+      <span class="status todo">Не выполнено</span>
+      <button class="btn" data-modal="task7">Посмотреть задание</button>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top:60px;">
+    <button class="btn" style="padding:18px 40px; font-size:18px;" id="toMapBtn">На карту конкурса</button>
+  </div>
+
+</div>
+
+<footer>Политика обработки персональных данных · Пользовательское соглашение</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modalBody">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const tasksData = {
+  register: {
+    title: "Регистрация на трек",
+    points: null,
+    html: `<p>Регистрация проводится на сайте проведения трека «Детки и предки». После регистрации вам откроется доступ ко всем заданиям 1 этапа.</p>
+           <input type="text" placeholder="Ваше имя и фамилия">
+           <input type="text" placeholder="Город (по нему подберём ситуацию «Куда нам поехать?»)">
+           <input type="text" placeholder="Email для связи">
+           <div class="modal-actions">
+             <button class="btn" onclick="closeModal()">Зарегистрироваться</button>
+           </div>`
+  },
+  task1: {
+    title: "Видеовизитка",
+    points: "★ основное",
+    html: `<p>Запишите видеовизитку продолжительностью до 1–2 минут. Нам интересно услышать про три ключевые темы, которые складываются в одну общую картину вашей семьи:</p>
+    <ul>
+      <li>Ваша активность в городских мероприятиях — как вы проводите время вместе, участвуя в жизни города.</li>
+      <li>Ваши семейные традиции — привычки, которые передаются из поколения в поколение.</li>
+      <li>Что побудило вас подать заявку и что вы ждёте от этого этапа.</li>
+    </ul>
+    <p><b>Технические требования:</b> избегайте слишком коротких кадров, не делайте много склеек (3–4 хватит), не увлекайтесь закадровым голосом. В паре кадров должна присутствовать вся семья.</p>
+    <p>Можно монтировать видео, вставлять изображения, анимацию или спецэффекты — а можно снять одним дублем. Главное — рассказ о вашей семье.</p>
+    <p><b>Длительность:</b> 1–2 минуты · <b>Размер:</b> не более 25 Мб · <b>Формат:</b> mp4</p>
+    <input type="file" accept="video/mp4">
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Отправить на проверку</button>
+      <button class="btn outline" onclick="closeModal()">Сохранить позже</button>
+    </div>`
+  },
+  task2: {
+    title: "Тест «Мы семья»",
+    points: "★ основное",
+    html: `<p>Решите тест «Мы семья» после просмотра видео от партнёров — оно поможет вам узнать больше о семейных отношениях.</p>
+    <p>Тест нужно решать совместно: обсуждайте, вспоминайте — это сближает гораздо больше, чем вы думаете.</p>
+    <p><b>Формат:</b> после открытия теста на обоих устройствах первый участник отвечает на свой вопрос, чтобы открыть вопрос второму участнику — и так по очереди для всех вопросов. На каждом устройстве по 10 вопросов, общая продолжительность теста — 15 минут.</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Перейти к тесту</button>
+    </div>`
+  },
+  task3: {
+    title: "Решение семейной проблемы",
+    points: "★ основное",
+    html: `<p>Вашей команде будет случайно предложена одна из трёх ситуаций. Обсудите её всей семьёй и предложите решение.</p>
+    <ul>
+      <li><b>«Рельсы судьбы»</b> — подросток из династии железнодорожников боится разочаровать семью, выбирая свой путь.</li>
+      <li><b>«Купе примирения»</b> — в одном купе едут «совы» и «жаворонки» с разным режимом сна.</li>
+      <li><b>«Детокс-экспресс»</b> — поезд без интернета, нужно занять всю семью 1–2 часа без гаджетов, не мешая другим пассажирам.</li>
+    </ul>
+    <p>Опишите ваше решение текстом — постарайтесь обосновать его и раскрыть тему подробно.</p>
+    <textarea placeholder="Опишите ваше решение..."></textarea>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Отправить решение</button>
+    </div>`
+  },
+  task4: {
+    title: "Главное блюдо династии вашей семьи",
+    points: "+ дополнительное",
+    html: `<p>У каждой семьи есть своё блюдо, которое передаётся из поколения в поколение.</p>
+    <p>Создайте пост в ВК, в котором расскажете о блюде, без которого не обходится ни одно семейное застолье. Узнайте его историю — спросите у бабушек и дедушек, кто его придумал и почему оно стало главным.</p>
+    <p>Прикрепите к посту фотографии семьи и блюда, можно снять процесс готовки всей семьёй.</p>
+    <input type="text" placeholder="Ссылка на пост в ВК">
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Отправить ссылку</button>
+    </div>`
+  },
+  task5: {
+    title: "Распределение бюджета семьи",
+    points: "+ дополнительное",
+    html: `<p>Семья Коноваловых решила спланировать поездку из Москвы в Санкт-Петербург с бюджетом 15 000 рублей на поезд. Бюджет должен покрыть все расходы: билеты для всех членов семьи, питание в дороге, трансфер от вокзала до пункта назначения туда и обратно.</p>
+    <p>Найдите лучший вариант поездки и обоснуйте свой выбор.</p>
+    <textarea placeholder="Опишите ваше решение..."></textarea>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Отправить решение</button>
+    </div>`
+  },
+  task6: {
+    title: "Куда нам поехать?",
+    points: "+ дополнительное",
+    html: `<p>У вашей семьи появились 4 свободных дня в честь праздников. У всех разное мнение: папа хочет в горы, мама — на море, ребёнок-подросток — в большой город с музеями.</p>
+    <p>Найдите место, в котором вы сможете закрыть все потребности, и обоснуйте свой выбор.</p>
+    <textarea placeholder="Опишите ваше решение..."></textarea>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Отправить решение</button>
+    </div>`
+  },
+  task7: {
+    title: "Что взять в дорогу?",
+    points: "+ дополнительное",
+    html: `<p>Ваша семья планирует трёхдневную поездку на поезде, время в пути в одну сторону — двое суток. Нужно собрать вещи так, чтобы было комфортно, но без лишнего.</p>
+    <p><b>Ограничения:</b> взрослым — по 2 сменных комплекта одежды; детям — сменная одежда на каждый день поездки (3 комплекта); обязательно: аптечка, продукты питания, развлечения.</p>
+    <p>Ответьте на вопросы: как распределить вещи между чемоданом и ручной кладью? Что делать, если всё не влезает? Как договориться, если мнения о составе багажа разделились?</p>
+    <textarea placeholder="Опишите ваше решение..."></textarea>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Отправить решение</button>
+    </div>`
+  }
+};
+
+const overlay = document.getElementById('overlay');
+const modalContent = document.getElementById('modalContent');
+
+document.querySelectorAll('[data-modal]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.getAttribute('data-modal');
+    const data = tasksData[key];
+    if(!data) return;
+    modalContent.innerHTML = `
+      ${data.points ? `<div class="modal-points">${data.points}</div>` : ''}
+      <h3>${data.title}</h3>
+      ${data.html}
+    `;
+    overlay.classList.add('active');
+  });
+});
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+
+function closeModal(){
+  overlay.classList.remove('active');
+}
+
+document.getElementById('toMapBtn').addEventListener('click', () => {
+  alert('Переход на карту конкурса');
+});
+</script>
+
+</body>
+</html>
